@@ -143,7 +143,8 @@ of information, and avoided on things done constantly. Use Material's figures fo
   faster than arriving. Not one duration for everything.
 - **Easing.** Decelerate on the way in, accelerate on the way out; never linear for
   movement. Springs for anything following a finger.
-- **Response.** A press shows within 100 ms. Anything over 1 s shows that work is happening;
+- **Response.** A press shows within 100 ms of being recognised as a press (a touch in a
+  scrolling list is held briefly to tell it from a scroll). Anything over 1 s shows that work is happening;
   over 10 s shows progress, an estimate and a way to cancel. Aim to respond inside 400 ms.
 - **Motion explains.** A thing that opens grows from where it was tapped; a thing dismissed
   goes back where it came from (Things 3's task opening into a card). Use the platform's

@@ -36,7 +36,10 @@ W = WCAG 2.2, AR = App Review Guidelines).
 - Labels start with a verb and say what happens: "Save Signature", not "Submit" or "OK".
   The same action keeps one name through the whole flow, including its confirmation.
 - Destructive actions are red, are never the prominent default, and are confirmed only when
-  they cannot be undone. Prefer undo to a confirmation (NN heuristic 3).
+  they cannot be undone. Prefer undo to a confirmation (NN heuristic 3). An undo message
+  goes away by itself after a few seconds; check that it does (in current Flutter a
+  `SnackBar` with an action stays until dismissed unless it is given a duration and told
+  to close).
 - A slow action shows progress in the button and disables it; it never looks idle. Act on
   touch-up, so a finger can slide off to cancel (W 2.5.2).
 - Every custom button has pressed, disabled and loading states, in both appearances, that
@@ -85,7 +88,9 @@ W = WCAG 2.2, AR = App Review Guidelines).
   says what is wrong and how to fix it, and keeps what was typed.
 - The submit button stays enabled and explains what is missing when tapped, or is disabled
   with the reason visible. Never a dead button with no explanation, and never a busy
-  button that still shows its idle label.
+  button that still shows its idle label. The reason sits beside the button with its
+  space reserved, so the layout does not jump when it appears; at the largest text sizes,
+  where a bottom bar has no room, it moves into the page just above the bar.
 
 ## First run and onboarding
 

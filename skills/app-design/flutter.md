@@ -4,9 +4,12 @@ Flutter draws every pixel itself, so nothing here is automatic: an iPhone app bu
 default Material widgets looks and behaves like an Android app. This file is how to close
 that gap. Check an API against the Flutter version in the repo before relying on it.
 
-**Imports.** `package:flutter/material.dart` and `package:flutter/cupertino.dart` both ship
-with the SDK; Cupertino widgets need no new dependency. Some repos import Material from the
-separate `material_ui` package instead: use whatever the repo already imports.
+**Imports.** Where Material and Cupertino come from depends on the Flutter version. In
+older versions `package:flutter/material.dart` and `package:flutter/cupertino.dart` both
+ship with the SDK. From Flutter 3.50 they are the separate packages `material_ui` and
+`cupertino_ui`; `cupertino_ui` usually arrives through `material_ui` without being a direct
+dependency. Look at `pubspec.yaml` first: use what the repo already imports, and treat
+naming `cupertino_ui` as adding a dependency, which needs saying.
 
 ## Tokens and theme
 
@@ -18,7 +21,9 @@ separate `material_ui` package instead: use whatever the repo already imports.
   `Color(0x...)`, `fontSize:`, `fontWeight:` or `Duration(` outside the theme file, and on a
   bare number inside `EdgeInsets`, `SizedBox` or `Gap` in the screens folder. Shared
   component files count as screens for this. A drawn thing's own dimensions are named
-  constants in its file.
+  constants in its file. The gate lets through zero, ratios and fractions (`flex`,
+  `aspectRatio`, an opacity, a `0.5` of something), and the coordinates of a drawn picture
+  (a `CustomPainter`'s path on its own grid): those are not sizes on the screen's scale.
 - **The iOS scale in Flutter's `TextTheme`** (set the sizes; the names are only slots):
 
   | iOS style | Slot | iOS style | Slot |
@@ -43,11 +48,18 @@ separate `material_ui` package instead: use whatever the repo already imports.
   swipe on iOS; do not replace it with a custom route that loses either. **The trap:**
   `PopScope(canPop: false)` switches the edge swipe off silently, with no callback, so the
   swipe just does nothing. Keep `canPop: true` unless there are unsaved changes
-  (`canPop: !dirty`), make the back button ask when dirty, and prefer saving a draft so
-  nothing needs guarding. Check on the simulator that the swipe works on every pushed
-  screen.
+  (`canPop: !dirty`), and make the back button ask when dirty. That alone leaves the swipe
+  dead while dirty: to make the swipe ask too, put a gesture listener on the leading edge
+  of the screen (a narrow strip, active only while dirty) that opens the same question
+  when dragged inward. A screen where an edge drag means something else (drawing) is the
+  exception; its back button asks. Saving a draft so nothing needs guarding is better
+  still, where the product allows it. Check on the simulator that the swipe works or asks
+  on every pushed screen.
 - **No ripple on iOS.** `splashFactory: NoSplash.splashFactory` and a pressed-state
-  highlight or opacity change instead.
+  highlight or opacity change instead. Inside a scrolling list Flutter waits about 100 ms
+  before it treats a touch as a press (it may be the start of a scroll), so "within
+  100 ms" means the highlight starts as soon as the press is recognised and is not slowed
+  further: keep its fade-in short, and do not add a delay of your own.
 - **Scrolling.** Keep the platform's physics (bouncing on iOS); do not force clamping.
 - **Large titles.** `CupertinoSliverNavigationBar` in a `CustomScrollView`, or a themed
   `SliverAppBar.large`, on top-level screens.
@@ -59,9 +71,17 @@ separate `material_ui` package instead: use whatever the repo already imports.
   showDragHandle: true)`; `DraggableScrollableSheet` for half and full stops.
 - **Icons.** One family and one style throughout: `CupertinoIcons` where it has the glyphs,
   otherwise a single Material style (all `_rounded`, or all `_outlined`), never the plain,
-  rounded and outlined variants together.
+  rounded and outlined variants together. The suffix is not the whole story: in the
+  outlined set a few plain-looking names are filled glyphs (`error_outlined`,
+  `check_circle_outlined`, `delete_outlined`, `person_outlined`) and the outline form is
+  `..._outline_outlined`. Look at the glyph, not only the name.
 - **Fonts.** Leave `fontFamily` unset so iOS gets San Francisco. No `google_fonts` at run
   time; a brand face is bundled as an asset.
+- **Field names at large text.** `InputDecoration.labelText` is one line and is cut with
+  an ellipsis at the accessibility sizes, which breaks floor rule 4 and no overflow test
+  catches it. At large text scales put the field's name above the field as ordinary
+  wrapping text. Only a screenshot at the largest size shows this; reading the source
+  does not.
 - **Tabs.** A themed `NavigationBar` or `CupertinoTabBar`; state of each tab preserved
   (`IndexedStack` or a shell route).
 - On Android the same app keeps Material behaviour: branch on
