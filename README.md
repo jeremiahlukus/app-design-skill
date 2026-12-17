@@ -85,6 +85,11 @@ Numbers are Apple's own where Apple gives one, and the skill says so where it do
 - A simulator cannot show reach, haptics, sunlight or performance on an old phone. The
   skill tells the agent to say so, not to guess.
 
+## See also
+
+[web-design-skill](https://github.com/jeremiahlukus/web-design-skill): the same idea for
+websites.
+
 ## License
 
 MIT. See [`sources.md`](skills/app-design/sources.md) for the work this draws on.
