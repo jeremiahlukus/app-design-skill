@@ -1,0 +1,20 @@
+{
+  "name": "app-design-skill",
+  "owner": {
+    "name": "Jeremiah Parrack"
+  },
+  "metadata": {
+    "description": "A design skill for mobile apps built by coding agents: Apple's principles as questions, a method, a floor that is never waived, and a scored review. Flutter and iPhone first.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "app-design",
+      "source": "./",
+      "description": "Design method and rules for mobile apps (Flutter, iPhone first): foundations, patterns, Flutter implementation with tests, and a scored review",
+      "skills": [
+        "./skills/app-design"
+      ]
+    }
+  ]
+}
